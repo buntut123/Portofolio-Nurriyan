@@ -28,6 +28,7 @@
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#proyek">Proyek</a></li>
         <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#ulasan">Ulasan</a></li>
         <li><a href="#pengalaman">Pengalaman</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
@@ -133,7 +134,43 @@
   </div>
 </section>
 
-<section id="pengalaman">
+<section id="ulasan">
+  <div class="wrap">
+    <h2>Ulasan pelanggan</h2>
+    <p class="intro">Ulasan dari pembeli layanan saya di Fastwork, ditampilkan sesuai tulisan aslinya. Ini lima ulasan yang saya pilih, bukan seluruh ulasan. <a href="https://fastwork.id/user/nurriyan" rel="noopener">Lihat semuanya di profil Fastwork saya</a>.</p>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Ulasan pelanggan">
+    <div class="track" id="track" tabindex="0">
+      <article class="card rev">
+        <div class="rh"><div><strong>Damhaizal</strong><br><time datetime="2025-07-07">7 Juli 2025</time></div><p class="stars" aria-label="Nilai 4.8 dari 5"><span aria-hidden="true">★</span> 4,8</p></div>
+        <blockquote>SANGAT BAIK DAN MEMBANTU .. ALL BEST.. SIAP JADI LANGGANAN</blockquote>
+      </article>
+      <article class="card rev">
+        <div class="rh"><div><strong>topansetiawan</strong><br><time datetime="2021-08-30">30 Agustus 2021</time></div><p class="stars" aria-label="Nilai 5.0 dari 5"><span aria-hidden="true">★</span> 5,0</p></div>
+        <blockquote>ramah dan sangat profesional</blockquote>
+      </article>
+      <article class="card rev">
+        <div class="rh"><div><strong>supriyanto123</strong><br><time datetime="2021-08-29">29 Agustus 2021</time></div><p class="stars" aria-label="Nilai 5.0 dari 5"><span aria-hidden="true">★</span> 5,0</p></div>
+        <blockquote>rekomended orangnya care banget semoga sukses dan berkah mas</blockquote>
+      </article>
+      <article class="card rev">
+        <div class="rh"><div><strong>guud2020</strong><br><time datetime="2021-08-07">7 Agustus 2021</time></div><p class="stars" aria-label="Nilai 5.0 dari 5"><span aria-hidden="true">★</span> 5,0</p></div>
+        <blockquote>good</blockquote>
+      </article>
+      <article class="card rev">
+        <div class="rh"><div><strong>zakkarf</strong><br><time datetime="2021-05-09">9 Mei 2021</time></div><p class="stars" aria-label="Nilai 5.0 dari 5"><span aria-hidden="true">★</span> 5,0</p></div>
+        <blockquote>bagus kerjanya cepet</blockquote>
+      </article>
+    </div>
+    <div class="ctrl">
+      <button type="button" class="cbtn" id="prev" aria-label="Ulasan sebelumnya" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <button type="button" class="cbtn" id="next" aria-label="Ulasan berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman" class="alt">
   <div class="wrap">
     <h2>Pengalaman dan pendidikan</h2>
     <div class="tl">
@@ -164,7 +201,7 @@
   </div>
 </section>
 
-<section id="kontak" class="alt contact">
+<section id="kontak" class="contact">
   <div class="wrap">
     <h2>Kontak</h2>
     <p class="intro">Terbuka untuk proyek WordPress dan untuk peran yang menggabungkan operasional dan IT. Ceritakan kebutuhan Anda singkat saja; saya balas secepatnya.</p>
@@ -182,5 +219,38 @@
     <p>© 2026 Nurriyan Firmansyah · Kendawangan, Ketapang, Kalimantan Barat · <a href="https://panduankita.id" rel="noopener">panduankita.id</a> · <a href="https://ubahin.com" rel="noopener">ubahin.com</a></p>
   </div>
 </footer>
+<a class="totop" id="totop" href="#" aria-label="Kembali ke atas" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script>
+(function(){
+  var t=document.getElementById('totop');
+  function vis(){t.hidden=window.scrollY<400}
+  if(t){window.addEventListener('scroll',vis,{passive:true});vis()}
+  var tr=document.getElementById('track'),pv=document.getElementById('prev'),nx=document.getElementById('next'),ct=document.getElementById('count');
+  if(!tr)return;
+  var cards=tr.children,n=cards.length;
+  function step(){var a=cards[0],b=cards[1];return b?b.offsetLeft-a.offsetLeft:a.offsetWidth}
+  function perView(){return Math.max(1,Math.round(tr.clientWidth/step()))}
+  function idx(){return Math.round(tr.scrollLeft/step())}
+  function upd(){
+    var i=idx(),pvw=perView(),last=Math.min(n,i+pvw);
+    pv.disabled=i<=0;
+    nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+    ct.textContent=(pvw>1?(i+1)+' sampai '+last:(i+1))+' dari '+n;
+  }
+  function go(d){
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tr.scrollTo({left:(idx()+d)*step(),behavior:rm?'auto':'smooth'});
+  }
+  pv.addEventListener('click',function(){go(-1)});
+  nx.addEventListener('click',function(){go(1)});
+  tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+  tr.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();go(1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+  });
+  window.addEventListener('resize',upd);
+  upd();
+})();
+</script>
 </body>
 </html>
