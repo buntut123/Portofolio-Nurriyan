@@ -5,9 +5,6 @@ Situs statis satu halaman (HTML dan CSS, tanpa build, tanpa skrip pihak ketiga).
 ## 1. Isi dulu sebelum diunggah
 
 Buka `index.html`, lalu cari kata `ISI` (bagian kontak, dekat akhir berkas):
-
-- `mailto:ISI-EMAIL` dan teks `ISI-EMAIL`: ganti dengan email Anda.
-- `https://wa.me/ISI-NOMOR-62` dan teks `ISI-NOMOR-62`: ganti dengan nomor WhatsApp berformat internasional tanpa tanda plus dan tanpa nol di depan. Contoh: `08123456789` menjadi `628123456789`.
 - Hapus `<span class="todo">...</span>` di sekitarnya agar sorotan kuning hilang, sisakan teksnya.
 
 Setelah itu pastikan tidak ada yang tersisa: `grep -n "ISI-" index.html` harus kosong.
