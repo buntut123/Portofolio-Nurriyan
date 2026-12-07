@@ -7,6 +7,7 @@
 <meta name="description" content="Nurriyan Firmansyah: 4+ tahun operasional pemuatan CPO, pembuat situs WordPress, dan pendiri Panduan Kita dan Ubahin. Kendawangan, Ketapang, Kalimantan Barat.">
 <meta name="theme-color" content="#1E3A8A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="styles.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nurriyan Firmansyah | Operasional Pemuatan, Logistik, dan WordPress">
@@ -23,7 +24,8 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Nurriyan Firmansyah, ke atas"><img src="favicon.svg" width="28" height="28" alt="">Nurriyan Firmansyah</a>
-    <nav aria-label="Menu utama">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="ham" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span id="menuLabel">Menu</span></button>
+    <nav id="menu" aria-label="Menu utama">
       <ul>
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#proyek">Proyek</a></li>
@@ -206,7 +208,7 @@
     <h2>Kontak</h2>
     <p class="intro">Terbuka untuk proyek WordPress dan untuk peran yang menggabungkan operasional dan IT. Ceritakan kebutuhan Anda singkat saja; saya balas secepatnya.</p>
     <p>
-      <a class="btn solid" href="mailto:fnurriyan@gmail.com" target="_blank">Email</a>
+      <a class="btn solid" href="mailto:fnurriyan@gmail.com">Email</a>
       <a class="btn solid" href="https://wa.me/628219850726" rel="noopener" target="_blank">WhatsApp </a>
       <a class="btn solid" href="https://www.linkedin.com/in/nurriyan-firmansyah-058696401/" rel="noopener" target="_blank">LinkedIn</a>
     </p>
@@ -250,6 +252,18 @@
   });
   window.addEventListener('resize',upd);
   upd();
+})();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('.nav'),b=document.getElementById('menuBtn'),m=document.getElementById('menu'),l=document.getElementById('menuLabel');
+  if(!h||!b||!m)return;
+  function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');l.textContent=o?'Tutup':'Menu'}
+  b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+  document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>=768)set(false)});
 })();
 </script>
 </body>

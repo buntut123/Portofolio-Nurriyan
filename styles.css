@@ -74,7 +74,7 @@ dl.case dd{margin:2px 0 0}
 footer{background:var(--blue-dark);color:#E5E7EB;padding:26px 0;font-size:.92rem}
 footer a{color:#fff}
 @media print{.nav,.btns,.skip{display:none}.hero{background:none;color:#000;border:0;padding:0}section{padding:18px 0}.card{box-shadow:none;border:1px solid #ccc}}
-@media(max-width:600px){.nav{position:static}.nav .wrap{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px;padding-bottom:10px}.nav ul{gap:14px}}
+
 .rev .rh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .rev time{font-size:.88rem;color:var(--muted)}
 .rev .stars{font-weight:700;color:var(--text);margin:0;white-space:nowrap}
@@ -98,3 +98,19 @@ footer a{color:#fff}
 .totop:hover{background:var(--amber);color:var(--blue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.totop,.ctrl{display:none}}
+
+/* mobile menu */
+section{scroll-margin-top:64px}
+.menu-btn{display:none;align-items:center;gap:8px;background:var(--blue);color:var(--white);border:0;border-radius:8px;padding:0 14px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.menu-btn:hover{background:var(--blue-dark)}
+@media(max-width:767px){
+  .nav .wrap{flex-wrap:wrap;min-height:60px;padding-top:8px;padding-bottom:8px;align-items:center}
+  .brand{font-size:1.02rem}
+  .menu-btn{display:inline-flex}
+  .nav nav{width:100%}
+  .js .nav nav{display:none}
+  .js .nav.open nav{display:block;padding-bottom:8px}
+  .nav ul{flex-direction:column;gap:0}
+  .nav ul li{border-top:1px solid #E5E7EB}
+  .nav ul a{display:block;padding:14px 4px;font-size:1.05rem}
+}

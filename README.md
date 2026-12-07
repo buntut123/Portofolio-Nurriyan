@@ -6,6 +6,14 @@ Situs statis satu halaman (HTML dan CSS, tanpa build, tanpa skrip pihak ketiga).
 
 Buka `index.html`, lalu cari kata `ISI` (bagian kontak, dekat akhir berkas):
 
+- `mailto:ISI-EMAIL` dan teks `ISI-EMAIL`: ganti dengan email Anda.
+- `https://wa.me/ISI-NOMOR-62` dan teks `ISI-NOMOR-62`: ganti dengan nomor WhatsApp berformat internasional tanpa tanda plus dan tanpa nol di depan. Contoh: `08123456789` menjadi `628123456789`.
+- Hapus `<span class="todo">...</span>` di sekitarnya agar sorotan kuning hilang, sisakan teksnya.
+
+- `ISI-LINK-FASTWORK` (bagian Ulasan pelanggan): ganti dengan alamat profil Fastwork Anda. Jika tidak ingin menautkannya, hapus kalimat "Lihat semuanya di profil Fastwork saya".
+
+Setelah itu pastikan tidak ada yang tersisa: `grep -n "ISI-" index.html` harus kosong.
+
 Setelah situs punya alamat tetap, tambahkan alamat itu di `og:image` (misalnya `https://namadomain.com/og.png`) supaya gambar pratinjau tampil saat tautan dibagikan.
 
 ## 2. Coba di komputer
