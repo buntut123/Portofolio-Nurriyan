@@ -9,7 +9,7 @@ Situs portofolio statis satu halaman yang menampilkan profil, pengalaman operasi
 
 ## Proyek Unggulan
 - **[Ubahin.com](https://ubahin.com)** — Konverter file online berbahasa Indonesia berbasis situs statis. Seluruh proses konversi berjalan langsung di browser pengguna (file tidak diunggah ke server).
-- **Panduan Kita** — Situs panduan teknologi berbahasa Indonesia yang dibangun dengan WordPress, GeneratePress, dan *child theme* kustom.
+- **[Panduan Kita](https://panduankita.id)** — Situs panduan teknologi berbahasa Indonesia yang dibangun dengan WordPress, GeneratePress, dan *child theme* kustom.
 
 ## Struktur Berkas
 - `index.html` — Halaman utama portofolio
@@ -23,3 +23,13 @@ Buka `index.html` langsung di browser, atau jalankan server lokal:
 
 ```bash
 python3 -m http.server 8000
+```
+
+Lalu akses `http://localhost:8000`.
+
+## Deployment
+Situs ini siap di-deploy ke **Cloudflare Pages** (pengaturan *Framework preset*: `None`, *Build command*: kosong, *Output directory*: `/`) atau **GitHub Pages** (`branch: main`, folder `/root`).
+
+## Kontak
+- **LinkedIn:** [linkedin.com/in/nurriyan-firmansyah-058696401](https://www.linkedin.com/in/nurriyan-firmansyah-058696401)
+- **GitHub:** [github.com/buntut123](https://github.com/buntut123)
